@@ -1,0 +1,21 @@
+# Pinned so an install gets reviewed versions; Dependabot proposes upgrades with CI.
+# yt-dlp stays a floor because sites change and an old release stops working.
+fastapi==0.162.2
+uvicorn==0.54.0
+python-dotenv==1.2.4
+pydantic==2.14.3
+requests==2.34.2
+# Chrome TLS + HTTP/2 for multi-connection YouTube range downloads and TikTok impersonation.
+curl-cffi==0.15.0
+google-genai==3.0.0
+openai==3.45.0
+yt-dlp>=2026.10.26
+# YouTube formats need its JS challenge solved: the solver scripts plus a JS runtime.
+# Without them yt-dlp reports "No video formats found".
+yt-dlp-ejs==0.8.0
+deno==2.9.8
+# YouTube subtitle listing for the transcript check; imported lazily where needed.
+youtube-transcript-api==1.2.5
+opencv-python-headless==5.0.0.93
+pillow==13.0.0
+static-ffmpeg==3.0

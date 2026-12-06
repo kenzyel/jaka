@@ -1,0 +1,2 @@
+# Optional: the MCP server in jaka/mcp_server.py, for driving JAKA from an AI agent.
+mcp==2.3.0

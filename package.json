@@ -1,0 +1,17 @@
+{
+  "name": "jaka-studio",
+  "version": "1.0.0",
+  "description": "JAKA: Multi-Platform Media & AI Shorts Web Studio",
+  "scripts": {
+    "dev": "python -m jaka",
+    "start": "python -m uvicorn jaka.app:app --host 127.0.0.1 --port 8000",
+    "server": "python -m uvicorn jaka.app:app --host localhost --port 8000 --reload"
+  },
+  "keywords": [
+    "jaka",
+    "youtube-downloader",
+    "ai-clipper"
+  ],
+  "author": "Miqdad",
+  "license": "AGPL-3.0-or-later"
+}

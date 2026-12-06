@@ -1,0 +1,27 @@
+services:
+  jaka:
+    image: ${JAKA_IMAGE:-jaka:local}
+    build: .
+    init: true
+    restart: unless-stopped
+    user: "${JAKA_UID:-1000}:${JAKA_GID:-1000}"
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    environment:
+      MEDIA_STORAGE_DIR: /app/media-vault
+    ports:
+      # JAKA has no authentication, so it stays on the host's loopback.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./.env:/app/.env
+      - ./cookies.txt:/app/cookies.txt
+      - ./output:/app/output
+      - ./media-vault:/app/media-vault

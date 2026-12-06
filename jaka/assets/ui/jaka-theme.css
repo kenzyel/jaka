@@ -1,0 +1,1186 @@
+/* ==========================================================================
+   JAKA Visual Identity & Studio Design System
+   Distinct Midnight-Slate + Electric Amber & Studio Teal broadcast aesthetic.
+   Overrides base layout tokens cleanly while preserving 100% functional parity.
+   ========================================================================== */
+
+:root {
+  --jaka-bg: #070b14;
+  --jaka-bg-elevated: #0e1628;
+  --jaka-surface: rgba(15, 23, 42, 0.84);
+  --jaka-surface-solid: #0f172a;
+  --jaka-surface-hover: #16223a;
+  --jaka-border: rgba(148, 163, 184, 0.16);
+  --jaka-border-strong: rgba(245, 158, 11, 0.42);
+  --jaka-text: #f1f5f9;
+  --jaka-text-muted: #94a3b8;
+  --jaka-accent: #f59e0b;
+  --jaka-accent-bright: #fbbf24;
+  --jaka-accent-deep: #ea580c;
+  --jaka-accent-soft: rgba(245, 158, 11, 0.14);
+  --jaka-teal: #14b8a6;
+  --jaka-teal-bright: #2dd4bf;
+  --jaka-teal-soft: rgba(20, 184, 166, 0.14);
+  --jaka-font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --jaka-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --jaka-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-theme="light"] {
+  --jaka-bg: #f6f4ee;
+  --jaka-bg-elevated: #ffffff;
+  --jaka-surface: rgba(255, 255, 255, 0.92);
+  --jaka-surface-solid: #ffffff;
+  --jaka-surface-hover: #f1ede4;
+  --jaka-border: rgba(15, 23, 42, 0.11);
+  --jaka-border-strong: rgba(217, 119, 6, 0.45);
+  --jaka-text: #0f172a;
+  --jaka-text-muted: #475569;
+  --jaka-accent: #d97706;
+  --jaka-accent-bright: #f59e0b;
+  --jaka-accent-deep: #b45309;
+  --jaka-accent-soft: rgba(217, 119, 6, 0.12);
+  --jaka-teal: #0d9488;
+  --jaka-teal-bright: #14b8a6;
+  --jaka-teal-soft: rgba(13, 148, 136, 0.12);
+}
+
+/* Global typography & base backdrop */
+html,
+body {
+  font-family: var(--jaka-font-sans) !important;
+  background-color: var(--jaka-bg) !important;
+  color: var(--jaka-text);
+}
+
+h1, h2, h3, .jaka-hero-greeting, .nav-brand-title, .jaka-sb-brand-title {
+  font-family: var(--jaka-font-display) !important;
+  letter-spacing: -0.025em;
+}
+
+code, pre, .font-mono {
+  font-family: var(--jaka-font-mono) !important;
+}
+
+/* Custom JAKA Atmospheric Slate + Blueprint Grid + Amber/Teal Horizon Background */
+html[data-theme="dark"] #studioBackgroundContainer,
+html:not([data-theme="light"]) #studioBackgroundContainer {
+  background:
+    radial-gradient(62% 48% at 16% 12%, rgba(245, 158, 11, 0.13) 0%, transparent 64%),
+    radial-gradient(54% 46% at 86% 18%, rgba(20, 184, 166, 0.11) 0%, transparent 66%),
+    radial-gradient(48% 36% at 50% 95%, rgba(234, 88, 12, 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #070b14 0%, #09101f 55%, #060a12 100%) !important;
+}
+
+html[data-theme="dark"] #studioBackgroundContainer::after,
+html:not([data-theme="light"]) #studioBackgroundContainer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 18%, transparent 85%);
+}
+
+html[data-theme="light"] #studioBackgroundContainer {
+  background:
+    radial-gradient(60% 45% at 14% 10%, rgba(245, 158, 11, 0.10) 0%, transparent 65%),
+    radial-gradient(50% 42% at 88% 16%, rgba(13, 148, 136, 0.08) 0%, transparent 68%),
+    linear-gradient(180deg, #f6f4ee 0%, #f1ede3 100%) !important;
+}
+
+html[data-theme="light"] #studioBackgroundContainer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 82% 70% at 50% 32%, #000 15%, transparent 85%);
+}
+
+/* Distinct Left Docked Studio Sidebar */
+.jaka-sidebar {
+  background: rgba(10, 16, 30, 0.94) !important;
+  border-right: 1px solid var(--jaka-border) !important;
+  box-shadow: 4px 0 30px rgba(2, 6, 23, 0.42);
+  backdrop-filter: blur(20px);
+}
+
+html[data-theme="light"] .jaka-sidebar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-right: 1px solid var(--jaka-border) !important;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.06);
+}
+
+.jaka-sb-nav-row.is-active {
+  background: var(--jaka-accent-soft) !important;
+  color: var(--jaka-accent-bright) !important;
+  box-shadow: inset 3px 0 0 var(--jaka-accent) !important;
+}
+
+html[data-theme="light"] .jaka-sb-nav-row.is-active {
+  color: var(--jaka-accent-deep) !important;
+}
+
+.jaka-sb-brand-title {
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+}
+
+.jaka-sb-local-shortcut {
+  border: 1px dashed rgba(45, 212, 191, 0.35);
+  background: rgba(20, 184, 166, 0.08);
+  color: var(--jaka-teal-bright) !important;
+}
+
+.jaka-sb-local-shortcut:hover {
+  background: rgba(20, 184, 166, 0.16) !important;
+  border-color: rgba(45, 212, 191, 0.65);
+}
+
+html[data-theme="light"] .jaka-sb-local-shortcut {
+  color: var(--jaka-teal) !important;
+  background: rgba(13, 148, 136, 0.09);
+}
+
+/* Distinct Full-Width Frosted Top Header (when Top Bar layout is chosen) */
+.pill-nav {
+  background: rgba(12, 19, 34, 0.88) !important;
+  border: 1px solid var(--jaka-border) !important;
+  border-radius: 16px !important;
+  padding: 6px 14px !important;
+  box-shadow: 0 12px 36px rgba(2, 6, 23, 0.5) !important;
+}
+
+html[data-theme="light"] .pill-nav {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+.t-tabs-pill {
+  background: var(--jaka-accent-soft) !important;
+  border: 1px solid rgba(245, 158, 11, 0.35) !important;
+  border-radius: 10px !important;
+}
+
+.t-tab.active {
+  color: var(--jaka-accent-bright) !important;
+}
+
+html[data-theme="light"] .t-tab.active {
+  color: var(--jaka-accent-deep) !important;
+}
+
+/* JAKA Editorial Hero Brand Badge & Greeting */
+.jaka-brand-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 7px;
+  border-radius: 9999px;
+  background: var(--jaka-surface);
+  border: 1px solid var(--jaka-border);
+  margin-bottom: 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--jaka-text-muted);
+  box-shadow: 0 6px 20px rgba(2, 6, 23, 0.28);
+}
+
+.jaka-brand-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--jaka-teal-bright);
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.8);
+}
+
+.jaka-brand-eyebrow strong {
+  color: var(--jaka-accent-bright);
+  font-family: var(--jaka-font-display);
+  letter-spacing: 0.08em;
+}
+
+html[data-theme="light"] .jaka-brand-eyebrow strong {
+  color: var(--jaka-accent-deep);
+}
+
+.jaka-hero-subtitle {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--jaka-text-muted);
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.55;
+}
+
+/* JAKA Mode Switch Tabs (Studio / AI Clipper / Local Video) */
+.jaka-hero-mode-tabs {
+  background: var(--jaka-surface) !important;
+  border: 1px solid var(--jaka-border) !important;
+  border-radius: 14px !important;
+  padding: 4px !important;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.3);
+}
+
+.jaka-hero-mode-btn {
+  border-radius: 10px !important;
+  font-family: var(--jaka-font-display);
+  font-weight: 600 !important;
+  transition: color 180ms ease, background 180ms ease !important;
+}
+
+.jaka-hero-mode-btn.is-active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.16)) !important;
+  color: var(--jaka-accent-bright) !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.36);
+}
+
+html[data-theme="light"] .jaka-hero-mode-btn.is-active {
+  color: var(--jaka-accent-deep) !important;
+  background: rgba(217, 119, 6, 0.13) !important;
+}
+
+.jaka-hero-mode-btn.is-local-active {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(13, 148, 136, 0.15)) !important;
+  color: var(--jaka-teal-bright) !important;
+  box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.42);
+}
+
+html[data-theme="light"] .jaka-hero-mode-btn.is-local-active {
+  color: var(--jaka-teal) !important;
+}
+
+.jaka-hero-mode-thumb {
+  display: none !important;
+}
+
+/* Elevated Command Deck Frame around Hero Input & Controls */
+.jaka-command-deck {
+  max-width: 720px;
+  margin: 0 auto 24px auto;
+  padding: 18px 18px 16px 18px;
+  border-radius: 24px;
+  background: var(--jaka-surface);
+  border: 1px solid var(--jaka-border);
+  box-shadow:
+    0 24px 60px rgba(2, 6, 23, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+  position: relative;
+  z-index: 30;
+}
+
+html[data-theme="light"] .jaka-command-deck {
+  box-shadow:
+    0 18px 46px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.jaka-command-deck::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, var(--jaka-accent), var(--jaka-teal), transparent);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Redesigned Input Capsule (Sharp Broadcast Rounded-XL instead of plain pill) */
+#heroInputCapsule.hero-capsule {
+  border-radius: 16px !important;
+  background: rgba(7, 11, 20, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+#heroInputCapsule.hero-capsule:focus-within {
+  border-color: var(--jaka-accent) !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16), inset 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-theme="light"] #heroInputCapsule.hero-capsule {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-theme="light"] #heroInputCapsule.hero-capsule input {
+  color: #0f172a !important;
+}
+
+/* Local Video Dropzone Card inside Command Deck */
+.jaka-local-dropzone {
+  border-radius: 16px;
+  border: 1.5px dashed rgba(45, 212, 191, 0.42);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.07), rgba(15, 23, 42, 0.65));
+  padding: 18px 16px;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.jaka-local-dropzone:hover,
+.jaka-local-dropzone.is-dragover {
+  border-color: var(--jaka-teal-bright);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(15, 23, 42, 0.78));
+  transform: translateY(-1px);
+}
+
+html[data-theme="light"] .jaka-local-dropzone {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.06), rgba(248, 250, 252, 0.92));
+  border-color: rgba(13, 148, 136, 0.36);
+}
+
+.jaka-local-file-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+}
+
+html[data-theme="light"] .jaka-local-file-chip {
+  background: #f0fdfa;
+  border-color: rgba(13, 148, 136, 0.32);
+}
+
+.jaka-local-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--jaka-font-display);
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: #041311;
+  border: none;
+  cursor: pointer;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.jaka-local-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-0.5px);
+}
+
+.jaka-local-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--jaka-text);
+  border: 1px solid var(--jaka-border);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.jaka-local-btn-secondary:hover {
+  background: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+/* Primary Action CTA (Vibrant Amber Gradient) */
+#mainActionBtn,
+.jaka-amber-cta,
+#btnOpenFullVideoStudio,
+#btnExportStudio,
+#btnWorkspaceImportLocal {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%) !important;
+  color: #0b0f1a !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  font-family: var(--jaka-font-display) !important;
+  font-weight: 700 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28) !important;
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease !important;
+}
+
+#mainActionBtn:hover,
+.jaka-amber-cta:hover,
+#btnOpenFullVideoStudio:hover,
+#btnWorkspaceImportLocal:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.38) !important;
+}
+
+/* Control Pills & Popovers */
+.pill-control {
+  border-radius: 11px !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid var(--jaka-border) !important;
+}
+
+.pill-control:hover {
+  border-color: rgba(245, 158, 11, 0.42) !important;
+  background: rgba(22, 34, 58, 0.9) !important;
+}
+
+html[data-theme="light"] .pill-control {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.popover-menu {
+  background: rgba(11, 18, 33, 0.97) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.65) !important;
+}
+
+html[data-theme="light"] .popover-menu {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Quick Feature Capability Strip below Hero Deck */
+.jaka-quick-strip {
+  max-width: 720px;
+  margin: 0 auto 20px auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .jaka-quick-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.jaka-quick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid var(--jaka-border);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.jaka-quick-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(15, 23, 42, 0.86);
+  transform: translateY(-2px);
+}
+
+html[data-theme="light"] .jaka-quick-card {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+html[data-theme="light"] .jaka-quick-card:hover {
+  background: #ffffff;
+}
+
+.jaka-quick-card-title {
+  font-family: var(--jaka-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--jaka-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jaka-quick-card-desc {
+  font-size: 10.5px;
+  color: var(--jaka-text-muted);
+  line-height: 1.35;
+}
+
+/* Workspace Cards & Tabs */
+.vault-underline-indicator {
+  background: linear-gradient(90deg, var(--jaka-accent), var(--jaka-teal)) !important;
+  height: 2.5px !important;
+  border-radius: 9999px;
+}
+
+.vault-u-tab.active {
+  color: var(--jaka-accent-bright) !important;
+}
+
+html[data-theme="light"] .vault-u-tab.active {
+  color: var(--jaka-accent-deep) !important;
+}
+
+.t-card,
+.vault-project-card {
+  background: var(--jaka-surface) !important;
+  border: 1px solid var(--jaka-border) !important;
+  border-radius: 18px !important;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease !important;
+}
+
+.t-card:hover,
+.vault-project-card:hover {
+  border-color: rgba(245, 158, 11, 0.42) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.36) !important;
+}
+
+html[data-theme="light"] .t-card:hover,
+html[data-theme="light"] .vault-project-card:hover {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09) !important;
+}
+
+/* Workspace Local Import Drop Banner */
+.jaka-vault-drop-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px dashed rgba(45, 212, 191, 0.38);
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.08), rgba(245, 158, 11, 0.05));
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.jaka-vault-drop-bar.is-dragover {
+  border-color: var(--jaka-teal-bright);
+  background: rgba(20, 184, 166, 0.18);
+}
+
+/* Progress & Telemetry Surfaces */
+#progressModal,
+.jaka-progress-card,
+.settings-modal-panel,
+.jaka-modal-panel {
+  background: var(--jaka-surface-solid) !important;
+  border: 1px solid var(--jaka-border) !important;
+  border-radius: 22px !important;
+}
+
+/* Full Video Studio & AI Clipper Studio Theme Overrides */
+body.jaka-studio-page {
+  background: #070b14 !important;
+  color: #f1f5f9 !important;
+}
+
+body.jaka-studio-page .panel-card {
+  background: #0e1628 !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-radius: 18px !important;
+}
+
+body.jaka-studio-page .stage-card {
+  background: #090f1d !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-radius: 20px !important;
+}
+
+body.jaka-studio-page .list-pill.is-active,
+body.jaka-studio-page .flat-chip.is-active {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fbbf24 !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.36);
+}
+
+body.jaka-studio-page .check-dot {
+  background: #f59e0b !important;
+  color: #070b14 !important;
+}
+
+/* Local Video Platform Pill Badge */
+.jaka-plat-local-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.6);
+}
+
+/* ==========================================================================
+   MOBILE-FIRST RESPONSIVE NAVIGATION & LAYOUT (Home, Workspace & Studio)
+   ========================================================================== */
+
+.jaka-mobile-bottom-nav {
+  display: none;
+}
+
+.jaka-studio-mob-tabs {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Hide desktop floating top bar & show native-style mobile bottom nav */
+  .pill-nav-container {
+    display: none !important;
+  }
+
+  .jaka-mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px)) 6px;
+    background: rgba(8, 13, 24, 0.94);
+    border-top: 1px solid var(--jaka-border);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 -10px 30px rgba(2, 6, 23, 0.55);
+  }
+
+  html[data-theme="light"] .jaka-mobile-bottom-nav {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  .jaka-mob-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--jaka-text-muted);
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--jaka-font-display);
+    cursor: pointer;
+    transition: color 150ms ease, background 150ms ease;
+  }
+
+  .jaka-mob-nav-btn.is-active {
+    color: var(--jaka-accent-bright);
+    background: var(--jaka-accent-soft);
+  }
+
+  html[data-theme="light"] .jaka-mob-nav-btn.is-active {
+    color: var(--jaka-accent-deep);
+  }
+
+  /* Main content spacing so mobile bottom bar never covers content */
+  main {
+    padding-top: 22px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #section-studio.is-hero-centered {
+    padding-top: 6px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .jaka-brand-eyebrow {
+    font-size: 10.5px;
+    padding: 4px 10px 4px 6px;
+    margin-bottom: 10px;
+  }
+
+  .jaka-hero-greeting {
+    font-size: 1.65rem !important;
+    line-height: 1.18 !important;
+  }
+
+  .jaka-hero-subtitle {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+
+  /* 2x2 full-width mode tabs on mobile (Downloader, AI Clipper, Local Video, Batch Queue) */
+  .jaka-hero-mode-tabs-wrap {
+    width: 100%;
+    margin-bottom: 12px !important;
+  }
+
+  .jaka-hero-mode-tabs {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .jaka-hero-mode-btn {
+    padding: 8px 6px !important;
+    font-size: 12px !important;
+    justify-content: center;
+  }
+
+  /* Command Deck compact mobile frame */
+  .jaka-command-deck {
+    padding: 13px 12px !important;
+    border-radius: 18px !important;
+    margin-bottom: 14px !important;
+  }
+
+  #heroInputCapsule.hero-capsule {
+    padding-left: 12px !important;
+    padding-right: 6px !important;
+    gap: 8px !important;
+  }
+
+  .jaka-local-dropzone {
+    padding: 14px 12px;
+  }
+
+  .jaka-local-file-chip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  /* Touch-friendly pills & full-width CTA on narrow phones */
+  .pill-control {
+    min-height: 34px !important;
+    font-size: 11.5px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .popover-menu {
+    max-width: calc(100vw - 28px) !important;
+    max-height: 58vh;
+    overflow-y: auto;
+  }
+
+  /* Workspace horizontal scrolling platform tabs */
+  #vaultPlatformTabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 4px;
+  }
+
+  #vaultPlatformTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  #vaultFilterToolbar {
+    gap: 10px !important;
+  }
+
+  .jaka-vault-drop-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  /* Modals fit mobile viewport cleanly */
+  #settingsModal > div,
+  #workspaceConfirmModal > div,
+  #noticeModalBox {
+    max-width: calc(100vw - 20px) !important;
+    max-height: 88dvh !important;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 540px) {
+  #mainActionBtn {
+    width: 100% !important;
+    height: 42px !important;
+    margin-left: 0 !important;
+    margin-top: 6px !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+  }
+
+  .jaka-quick-strip {
+    gap: 8px;
+  }
+
+  .jaka-quick-card {
+    padding: 10px;
+  }
+
+  .jaka-quick-card-desc {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================================================
+   MOBILE STUDIO EDITOR LAYOUT (<= 900px)
+   Converts rigid 3-column desktop NLE into thumb-friendly mobile editor.
+   ========================================================================== */
+@media (max-width: 900px) {
+  html:has(body.jaka-studio-page),
+  body.jaka-studio-page {
+    height: auto !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px !important;
+    gap: 8px !important;
+  }
+
+  .jaka-studio-mob-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #0e1628;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    flex-shrink: 0;
+  }
+
+  .jaka-studio-mob-tab {
+    height: 34px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: var(--jaka-font-display);
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
+  }
+
+  .jaka-studio-mob-tab.is-active {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.36);
+  }
+
+  #jakaStudioMainGrid {
+    flex-direction: column !important;
+    overflow: visible !important;
+    flex: none !important;
+    gap: 10px !important;
+  }
+
+  #jakaStudioMainGrid > aside,
+  #jakaStudioMainGrid > main,
+  #jakaStudioMainGrid > section {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+  }
+
+  /* Toggle left/center/right panes via data-mob-active */
+  #jakaStudioMainGrid[data-mob-active="stage"] > aside:first-of-type,
+  #jakaStudioMainGrid[data-mob-active="stage"] > aside:last-of-type {
+    display: none !important;
+  }
+
+  #jakaStudioMainGrid[data-mob-active="clips"] > main,
+  #jakaStudioMainGrid[data-mob-active="clips"] > section,
+  #jakaStudioMainGrid[data-mob-active="clips"] > aside:last-of-type {
+    display: none !important;
+  }
+
+  #jakaStudioMainGrid[data-mob-active="inspector"] > aside:first-of-type {
+    display: none !important;
+  }
+
+  /* Keep video preview visible in compact height when editing subtitles/style */
+  #jakaStudioMainGrid[data-mob-active="inspector"] > main,
+  #jakaStudioMainGrid[data-mob-active="inspector"] > section {
+    max-height: 36vh !important;
+    min-height: 220px !important;
+  }
+
+  #jakaStudioMainGrid[data-mob-active="stage"] > main,
+  #jakaStudioMainGrid[data-mob-active="stage"] > section {
+    min-height: 44vh !important;
+    max-height: 52vh !important;
+  }
+
+  /* Timeline section compact and touch-friendly on mobile */
+  body.jaka-studio-page footer,
+  body.jaka-studio-page #timelineSection,
+  body.jaka-studio-page .timeline-panel {
+    flex-shrink: 0;
+    min-height: 118px;
+    overflow-x: auto;
+  }
+}
+
+/* ==========================================================================
+   STUDIO SAFE-ZONE OVERLAY GUIDE (TikTok / Reels / Shorts) & BRAND WATERMARK
+   ========================================================================== */
+
+.jaka-stage-assist-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.jaka-assist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  background: rgba(8, 13, 24, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--jaka-font-display);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.jaka-assist-pill:hover {
+  border-color: rgba(245, 158, 11, 0.48);
+  color: #ffffff;
+}
+
+.jaka-assist-pill.is-active {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: rgba(45, 212, 191, 0.55);
+  color: #99f6e4;
+}
+
+/* Safe-Zone Visual Danger Zones (Pointer-events: none, Preview Only) */
+.jaka-safe-zone-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  font-family: var(--jaka-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jaka-sz-top,
+.jaka-sz-right,
+.jaka-sz-bottom {
+  position: absolute;
+  background: rgba(239, 68, 68, 0.22);
+  color: rgba(254, 202, 202, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* Default / TikTok dimensions */
+.jaka-sz-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12%;
+  border-bottom: 1px dashed rgba(248, 113, 113, 0.72);
+}
+
+.jaka-sz-right {
+  top: 42%;
+  right: 0;
+  width: 18%;
+  bottom: 22%;
+  border-left: 1px dashed rgba(248, 113, 113, 0.72);
+  border-top: 1px dashed rgba(248, 113, 113, 0.72);
+}
+
+.jaka-sz-right span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.jaka-sz-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  border-top: 1px dashed rgba(248, 113, 113, 0.72);
+}
+
+.jaka-sz-safe-box {
+  position: absolute;
+  top: 13%;
+  left: 5%;
+  right: 19%;
+  bottom: 23%;
+  border: 1.5px dashed rgba(45, 212, 191, 0.75);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 6px;
+}
+
+.jaka-sz-safe-box span {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(13, 148, 136, 0.72);
+  color: #f0fdfa;
+  font-size: 8.5px;
+}
+
+/* Reels slight variation */
+.jaka-safe-zone-overlay[data-platform="reels"] .jaka-sz-top { height: 11%; }
+.jaka-safe-zone-overlay[data-platform="reels"] .jaka-sz-bottom { height: 24%; }
+.jaka-safe-zone-overlay[data-platform="reels"] .jaka-sz-right { width: 16%; bottom: 24%; }
+.jaka-safe-zone-overlay[data-platform="reels"] .jaka-sz-safe-box { top: 12%; right: 17%; bottom: 25%; }
+
+/* YouTube Shorts variation */
+.jaka-safe-zone-overlay[data-platform="shorts"] .jaka-sz-top { height: 12%; }
+.jaka-safe-zone-overlay[data-platform="shorts"] .jaka-sz-bottom { height: 20%; }
+.jaka-safe-zone-overlay[data-platform="shorts"] .jaka-sz-right { width: 16%; bottom: 20%; }
+.jaka-safe-zone-overlay[data-platform="shorts"] .jaka-sz-safe-box { top: 13%; right: 17%; bottom: 21%; }
+
+/* Live Brand Kit Watermark Preview */
+.jaka-brand-wm-overlay {
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.jaka-brand-wm-overlay[data-pos="top_left"] {
+  top: 5%;
+  left: 4.5%;
+  transform-origin: top left;
+}
+
+.jaka-brand-wm-overlay[data-pos="top_right"] {
+  top: 5%;
+  right: 4.5%;
+  transform-origin: top right;
+}
+
+.jaka-brand-wm-overlay[data-pos="bottom_left"] {
+  bottom: 6%;
+  left: 4.5%;
+  transform-origin: bottom left;
+}
+
+.jaka-brand-wm-overlay[data-pos="bottom_right"] {
+  bottom: 6%;
+  right: 4.5%;
+  transform-origin: bottom right;
+}
+
+.jaka-brand-wm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(8, 13, 24, 0.78);
+  border: 1.5px solid #f59e0b;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.jaka-brand-wm-logo {
+  height: 18px;
+  width: auto;
+  max-width: 48px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.jaka-brand-wm-text {
+  font-family: var(--jaka-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+/* Brand Kit Settings Mini 9:16 Preview Canvas */
+.jaka-bk-preview-canvas {
+  position: relative;
+  width: 148px;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(245, 158, 11, 0.25), transparent 55%),
+    radial-gradient(circle at 75% 75%, rgba(20, 184, 166, 0.22), transparent 55%),
+    linear-gradient(180deg, #0f172a 0%, #070b14 100%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.5);
+}
+
+.jaka-bk-preview-sub {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 16%;
+  text-align: center;
+  font-family: var(--jaka-font-display);
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.jaka-bk-preview-sub[data-sub-style="amber_karaoke"] { color: #fbbf24; }
+.jaka-bk-preview-sub[data-sub-style="condensed_impact"] { color: #fde047; }
+.jaka-bk-preview-sub[data-sub-style="pill_box"] { background: rgba(10, 15, 28, 0.85); }
+.jaka-bk-preview-sub[data-sub-style="word_focus"] { color: #2dd4bf; background: rgba(7, 11, 20, 0.78); }
+
+/* Social Caption Pack Platform Switcher Tabs */
+.jaka-sp-tab {
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: var(--jaka-font-display);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.jaka-sp-tab.is-active {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.36);
+}
+
+

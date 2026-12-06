@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="jakaBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#060B14"/>
+    </linearGradient>
+    <linearGradient id="jakaAmber" x1="24" y1="20" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="52%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="jakaTeal" x1="20" y1="74" x2="64" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#jakaBg)"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" stroke="rgba(251,191,36,0.28)" stroke-width="2"/>
+  <!-- Stylized geometric J blade -->
+  <path d="M44 26H92V44H74V78C74 93.464 61.464 106 46 106H34V88H45C51.627 88 56 83.627 56 77V44H44V26Z" fill="url(#jakaAmber)"/>
+  <!-- Play prism / broadcast slash accent -->
+  <path d="M84 62L104 75L84 88V62Z" fill="url(#jakaTeal)"/>
+</svg>
