@@ -1,7 +1,7 @@
 # One-command install for Windows: uv, Python 3.12, dependencies and FFmpeg.
 $ErrorActionPreference = "Stop"
 
-$repoUrl = if ($env:JAKA_REPO_URL) { $env:JAKA_REPO_URL } else { "https://github.com/miqdadbadjuber/jaka" }
+$repoUrl = if ($env:JAKA_REPO_URL) { $env:JAKA_REPO_URL } else { "https://github.com/kenzyel/jaka" }
 
 $isUpdate = $false
 if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "jaka/app.py"))) {
@@ -76,11 +76,16 @@ if ($LASTEXITCODE -ne 0) { throw "Could not set up FFmpeg." }
 $shortcutsCreated = $false
 try {
     $shell = New-Object -ComObject WScript.Shell
+    $iconPath = Join-Path $jakaDir "jaka\assets\jaka.ico"
     foreach ($dir in @([Environment]::GetFolderPath("Desktop"), [Environment]::GetFolderPath("Programs"))) {
         if (-not $dir) { continue }
         $lnk = $shell.CreateShortcut((Join-Path $dir "JAKA.lnk"))
         $lnk.TargetPath = Join-Path $jakaDir "start.bat"
         $lnk.WorkingDirectory = $jakaDir
+        $lnk.Description = "JAKA - Local Video Studio & AI Clipper"
+        if (Test-Path $iconPath) {
+            $lnk.IconLocation = "$iconPath,0"
+        }
         $lnk.Save()
     }
     $shortcutsCreated = $true
@@ -99,6 +104,7 @@ if ($shortcutsCreated) {
 } else {
     Write-Host "  Launcher : .\start.bat"
 }
+Write-Host "  CLI/App  : .\jaka.bat (Terminal CLI) or JAKA-Desktop.vbs (Desktop App)"
 Write-Host "  Settings : .env and saved Workspace media are kept across updates."
 Write-Host "  Update   : Close JAKA first, then re-run the same PowerShell install command."
 Write-Host "============================================================" -ForegroundColor DarkGray

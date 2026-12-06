@@ -3674,11 +3674,7 @@ function maybeShowWhatsNewModal() {
   try {
     forcePreview = new URLSearchParams(window.location.search || '').get('preview_whats_new') === '1';
   } catch (_) {}
-  if (!forcePreview) {
-    try {
-      if (localStorage.getItem(WHATS_NEW_STORAGE_KEY) === '1') return;
-    } catch (_) {}
-  }
+  if (!forcePreview) return;
   if (typeof settingsModalOpen !== 'undefined' && settingsModalOpen) return;
   const openModalIds = ['noticeModal', 'confirmModal', 'updateModal', 'deleteModal', 'renameWorkspaceModal', 'workspaceConfirmModal'];
   const anyModalOpen = openModalIds.some((id) => {

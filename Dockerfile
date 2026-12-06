@@ -4,7 +4,7 @@ FROM python:3.12-slim
 LABEL org.opencontainers.image.title="JAKA" \
       org.opencontainers.image.description="Local media downloader and AI shorts studio" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
-      org.opencontainers.image.source="https://github.com/miqdadbadjuber/jaka"
+      org.opencontainers.image.source="https://github.com/kenzyel/jaka"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg \

@@ -2,7 +2,7 @@
 # One-command install for macOS and Linux: uv, Python 3.12, dependencies and FFmpeg.
 set -eu
 
-REPO_URL="${JAKA_REPO_URL:-https://github.com/miqdadbadjuber/jaka}"
+REPO_URL="${JAKA_REPO_URL:-https://github.com/kenzyel/jaka}"
 
 IS_UPDATE=0
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" 2>/dev/null && pwd || pwd)

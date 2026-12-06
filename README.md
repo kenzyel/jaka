@@ -1,8 +1,73 @@
-# JAKA
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="jaka/assets/jaka-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="jaka/assets/jaka-banner-light.png">
+    <img src="jaka/assets/jaka-banner-dark.png" alt="JAKA" width="380">
+  </picture>
 
-**All-in-one local video studio, short-clip generator, and multi-platform media workstation — built for Windows Desktop, Mobile PWA, and Terminal CLI.**
+  <br>
+
+  **Local-First Video Studio, Multi-Platform Downloader & AI Short Clipper**
+
+  ---
+
+  [Quick Install](#quick-install) · [Workflows](#core-workflows) · [Desktop & Mobile](#launch-options) · [Terminal CLI](#terminal-cli) · [Reference](#reference-details) · [Docker](#launch-options)
+
+  ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+  ![FastAPI Local](https://img.shields.io/badge/FastAPI-local-14B8A6?logo=fastapi&logoColor=white)
+  ![FFmpeg Auto-Setup](https://img.shields.io/badge/FFmpeg-auto--setup-F59E0B?logo=ffmpeg&logoColor=white)
+  ![Platforms](https://img.shields.io/badge/Run-Windows%20%C2%B7%20Mobile%20PWA%20%C2%B7%20CLI-0F172A)
+  ![License AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-EAB308)
+</div>
+
+<br>
+
+<div align="center">
+  <img src="jaka/assets/screenshots/jaka-home.png" alt="JAKA Studio Command Deck" width="900">
+</div>
+
+<br>
 
 > Import your own downloaded videos or grab media from YouTube, Instagram Reels, and TikTok. Edit on a non-destructive timeline, auto-generate styled subtitles, dial in your Niche & Hook, stamp your Brand Kit watermark, preview TikTok/Reels/Shorts Safe-Zones, and export — all locally on your machine.
+
+---
+
+## Quick Install
+
+### Windows (PowerShell)
+
+Open **PowerShell** and run:
+
+```powershell
+irm https://raw.githubusercontent.com/kenzyel/jaka/main/install.ps1 | iex
+```
+
+Automatically downloads JAKA into `%USERPROFILE%\JAKA`, sets up `uv`, Python 3.12, dependencies, FFmpeg, `.env`, and creates Desktop & Start Menu shortcuts. Re-run the same command anytime to update without touching `.env` or your saved Workspace media.
+
+### macOS & Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kenzyel/jaka/main/install.sh | sh
+```
+
+<details>
+<summary><strong>Manual Clone Setup (Windows PowerShell)</strong></summary>
+
+```powershell
+git clone https://github.com/kenzyel/jaka.git
+cd jaka
+
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\jaka.bat start
+```
+
+</details>
+
+---
+
+## What Makes JAKA Different
 
 ```mermaid
 flowchart LR
@@ -10,10 +75,6 @@ flowchart LR
     B --> C["Full Video & Clip Studio\nTimeline · Speed Curve · Auto Subtitle · Safe-Zone"]
     C --> D["Ready to Publish\nMP4 / MP3 · Social Caption Pack · Mobile Download"]
 ```
-
----
-
-## What Makes JAKA Different
 
 - **Local Video First:** Bring any video already on your disk (`MP4`, `MOV`, `MKV`, `WebM`, `AVI`, `M4V`) via drag-and-drop, streaming upload (up to 4 GB), native file browser, or CLI — then edit it in Studio, trim exact ranges, extract 320 kbps MP3, or slice it into vertical AI shorts.
 - **Retention Controls Built In:** Pick your **Niche** (9 presets or custom), choose a **Hook Strategy** + optional **3.5s Opening Hook Banner**, apply **6 Burn-in Subtitle Styles**, and check **TikTok / Reels / Shorts Safe-Zones** live before exporting.
@@ -47,24 +108,7 @@ Switch to **Batch Queue** to paste up to **25 URLs** (1 per line) and/or attach 
 
 ---
 
-## Getting Started
-
-### Prerequisites
-- **Python 3.12+** (tested up to Python 3.14)
-- FFmpeg, FFprobe, and Deno are handled automatically via `requirements.txt`
-
-### Setup (Windows PowerShell)
-
-```powershell
-git clone https://github.com/kenzyel/jaka.git
-cd jaka
-
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-### Launch Options
+## Launch Options
 
 | Mode | How to Launch | Best For |
 | --- | --- | --- |
@@ -165,6 +209,8 @@ jaka/
 │   ├── templates/           # index.html & studio.html
 │   └── assets/              # JAKA branding, CSS themes, JS controllers & PWA shell
 ├── tests/                   # Unit & E2E test suite
+├── install.ps1              # One-command Windows PowerShell installer
+├── install.sh               # One-command macOS / Linux installer
 ├── jaka.bat                 # Terminal CLI entrypoint
 ├── JAKA-Desktop.vbs         # Silent Windows Desktop App launcher
 └── install-desktop-shortcut.ps1
